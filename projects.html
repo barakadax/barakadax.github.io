@@ -93,10 +93,13 @@
       }
    </css-doodle>
    <div id="filterSection">
-      <button id="filterToggle" class="noSelect">
-         <span>Filters</span>
-         <span id="filterArrow">▼</span>
-      </button>
+      <div class="filterBar">
+         <input type="text" id="projectSearch" class="projectSearch" placeholder="Search projects by name or description..." aria-label="Search projects">
+         <button id="filterToggle" class="noSelect">
+            <span>Filters</span>
+            <span id="filterArrow">▼</span>
+         </button>
+      </div>
       <div id="filterMenu" class="hidden noSelect">
          <div class="filterColumn">
             <h3>Languages</h3>

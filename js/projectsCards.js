@@ -6,6 +6,7 @@ const filterState = Object.create(null);
 filterState.selectedCategories = new Set();
 filterState.selectedTags = new Set();
 filterState.selectedStatuses = new Set();
+filterState.searchQuery = "";
 
 const DISPLAY_LABELS = new Map([
     ["CLang", "C"],
@@ -20,7 +21,9 @@ Object.defineProperty(filterState, 'applyFilters', {
         const hasCategories = filterState.selectedCategories.size > 0;
         const hasTags = filterState.selectedTags.size > 0;
         const hasStatuses = filterState.selectedStatuses.size > 0;
+        const searchVal = (filterState.searchQuery || "").trim().toLowerCase();
 
+        let visibleCount = 0;
         Array.from(projects).forEach(projectCard => {
             const cardClasses = projectCard.classList;
 
@@ -31,7 +34,18 @@ Object.defineProperty(filterState, 'applyFilters', {
             const matchesStatus = !hasStatuses ||
                 Array.from(cardClasses).some(s => filterState.selectedStatuses.has(s));
 
-            if (matchesCategory && matchesTag && matchesStatus) {
+            const titleElement = projectCard._titleEl || (projectCard._titleEl = projectCard.querySelector(".projTitle"));
+            const descElement = projectCard._descEl || (projectCard._descEl = projectCard.querySelector(".projDescription"));
+
+            const name = projectCard._projectName || (titleElement ? (titleElement.dataset.name || titleElement.textContent) : "");
+            const desc = projectCard._projectDesc || (descElement ? descElement.textContent : "");
+
+            const matchesSearch = !searchVal ||
+                name.toLowerCase().includes(searchVal) ||
+                desc.toLowerCase().includes(searchVal);
+
+            if (matchesCategory && matchesTag && matchesStatus && matchesSearch) {
+                visibleCount++;
                 if (projectCard.style.display !== "") {
                     projectCard.style.display = "";
                 }
@@ -57,6 +71,22 @@ Object.defineProperty(filterState, 'applyFilters', {
                 }
             }
         });
+
+        const container = document.getElementById("projectsGrid");
+        if (container) {
+            let noProjectsMsg = container.querySelector(".noProjects");
+            if (visibleCount === 0 && projects.length > 0) {
+                if (!noProjectsMsg) {
+                    noProjectsMsg = document.createElement("div");
+                    noProjectsMsg.className = "noProjects";
+                    noProjectsMsg.textContent = "No matching projects found.";
+                    container.appendChild(noProjectsMsg);
+                }
+                noProjectsMsg.style.display = "";
+            } else if (noProjectsMsg) {
+                noProjectsMsg.style.display = "none";
+            }
+        }
     }
 });
 
@@ -143,6 +173,22 @@ Object.defineProperty(filterState, 'initFilterSearches', {
     }
 });
 
+Object.defineProperty(filterState, 'initProjectSearch', {
+    writable: false,
+    value: function () {
+        const searchInput = document.getElementById("projectSearch");
+        if (!searchInput || searchInput._initialized) return;
+        searchInput._initialized = true;
+
+        searchInput.addEventListener("input", () => {
+            filterState.searchQuery = searchInput.value;
+            requestAnimationFrame(() => {
+                filterState.applyFilters();
+            });
+        });
+    }
+});
+
 function setProjectButton(categories = [], tags = []) {
     const categoryContainer = document.getElementById("categoryFilter");
     const statusContainer = document.getElementById("statusFilter");
@@ -177,4 +223,11 @@ function setProjectButton(categories = [], tags = []) {
     });
 
     filterState.initFilterSearches();
+    filterState.initProjectSearch();
+
+    if (filterState.searchQuery) {
+        filterState.applyFilters();
+    }
 }
+
+filterState.initProjectSearch();

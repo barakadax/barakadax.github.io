@@ -176,6 +176,13 @@ footer {
     border: 1px solid #22c55e;
 }
 
+.katex-display {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
 /* Floating HUD Pill */
 #palette-hud-btn {
     position: fixed;
@@ -659,6 +666,31 @@ body.palette-open {
         width: 100%;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
+    }
+
+    .katex-display {
+        font-size: clamp(0.85rem, 3.8vw, 1em);
+        margin: 0.85em 0;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 6px;
+    }
+
+    .katex-display::-webkit-scrollbar {
+        display: block !important;
+        height: 3px;
+    }
+
+    .katex-display::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 3px;
+    }
+
+    .katex-display::-webkit-scrollbar-thumb {
+        background: rgba(255, 140, 0, 0.45);
+        border-radius: 3px;
     }
 
     #blog-content-inner ul,

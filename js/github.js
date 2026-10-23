@@ -159,6 +159,7 @@ function getProjectsFromGitHub(options) {
             description.className = "projectCardDescription projDescription";
             description.textContent = element.description || "";
             body.appendChild(description);
+            return description;
         }
     });
 
@@ -213,9 +214,11 @@ function getProjectsFromGitHub(options) {
             cardBuilder.buildImageWrap(element, link);
             const body = cardBuilder.buildBody(link);
             link._titleEl = cardBuilder.appendProjectTitle(element, body);
-            cardBuilder.appendProjectDescription(element, body);
+            link._descEl = cardBuilder.appendProjectDescription(element, body);
             cardBuilder.appendProjectLanguages(resolvedClass, body);
             link._tagsEl = cardBuilder.appendProjectTags(element, body);
+            link._projectName = element.name || "";
+            link._projectDesc = element.description || "";
             return link;
         }
     });

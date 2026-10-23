@@ -8,6 +8,36 @@
     border-bottom: 1px solid var(--Red-color);
 }
 
+.filterBar {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+.projectSearch {
+    background: #0d0d0e;
+    border: 2px solid rgba(255, 140, 0, 0.4);
+    border-radius: 5px;
+    color: white;
+    flex: 1;
+    font-family: inherit;
+    font-size: 1.05rem;
+    outline: none;
+    padding: 10px 16px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.projectSearch:focus {
+    border-color: var(--Orange-color);
+    box-shadow: 0 0 8px rgba(255, 140, 0, 0.5);
+}
+
+.projectSearch::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
 #filterToggle {
     background: transparent;
     color: white;
@@ -20,7 +50,7 @@
     align-items: center;
     gap: 10px;
     transition: box-shadow 0.2s ease, text-shadow 0.2s ease;
-    margin-bottom: 10px;
+    white-space: nowrap;
 }
 
 #filterToggle.active {
@@ -173,6 +203,20 @@
 }
 
 @media only screen and (max-width: 767px) {
+    .filterBar {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .projectSearch {
+        width: 98%;
+    }
+
+    #filterToggle {
+        justify-content: center;
+        width: 100%;
+    }
+
     #filterMenu {
         flex-direction: column;
         gap: 0;

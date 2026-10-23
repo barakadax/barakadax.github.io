@@ -8,8 +8,16 @@
 }
 
 #projectsGrid > .loadingContainer,
-#featuredProjects > .loadingContainer {
+#featuredProjects > .loadingContainer,
+.noProjects {
     grid-column: 1 / -1;
+}
+
+.noProjects {
+    text-align: center;
+    color: var(--gray-color);
+    font-size: 1.1rem;
+    padding: 60px 20px;
 }
 
 .projectCard {
