@@ -239,25 +239,52 @@
          const items = document.querySelectorAll('.timelineItem');
          if (!items.length) return;
 
-         if (!('IntersectionObserver' in window)) {
-            items.forEach(el => el.classList.add('is-visible'));
-            return;
-         }
+         let lastScrollY = window.pageYOffset || document.documentElement.scrollTop;
+         let ticking = false;
 
-         const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-               if (entry.isIntersecting) {
-                  entry.target.classList.add('is-visible');
-                  observer.unobserve(entry.target);
+         function updateTimeline() {
+            const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollingDown = currentScrollY >= lastScrollY;
+            const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+
+            items.forEach((item) => {
+               const rect = item.getBoundingClientRect();
+
+               if (scrollingDown) {
+                  // Scrolling down (up to down): animate IN when entering from the bottom
+                  if (rect.top <= windowHeight * 0.85 && rect.bottom >= 0) {
+                     item.classList.add('is-visible');
+                  }
+               } else {
+                  // Scrolling up (down to up): animate OUT visibly as element moves down
+                  if (rect.top > windowHeight * 0.70) {
+                     item.classList.remove('is-visible');
+                  } else if (rect.top <= windowHeight * 0.85 && rect.bottom >= 0) {
+                     item.classList.add('is-visible');
+                  }
                }
             });
-         }, {
-            root: null,
-            rootMargin: '150px 0px 150px 0px',
-            threshold: 0
-         });
 
-         items.forEach((item) => observer.observe(item));
+            lastScrollY = currentScrollY <= 0 ? 0 : currentScrollY;
+            ticking = false;
+         }
+
+         window.addEventListener('scroll', () => {
+            if (!ticking) {
+               window.requestAnimationFrame(updateTimeline);
+               ticking = true;
+            }
+         }, { passive: true });
+
+         window.addEventListener('resize', () => {
+            if (!ticking) {
+               window.requestAnimationFrame(updateTimeline);
+               ticking = true;
+            }
+         }, { passive: true });
+
+         // Run on initial load
+         updateTimeline();
       })();
    </script>
 </body>
