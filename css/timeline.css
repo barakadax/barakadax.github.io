@@ -3,6 +3,14 @@
    Styled to match the existing dark neon aesthetic
    ========================================================================== */
 
+html {
+  height: 100%;
+}
+
+footer {
+  margin-top: 5px;
+}
+
 main.timelineContainer,
 .timelineContainer {
   width: 100%;
@@ -56,28 +64,78 @@ main.timelineContainer,
   padding: 24px 36px;
   box-sizing: border-box;
   text-align: left;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-  will-change: opacity, transform;
 }
 
 .timelineItem--left {
   left: 0;
   text-align: left;
-  transform: translate3d(-40px, 0, 0);
 }
 
 .timelineItem--right {
   left: 50%;
   text-align: left;
-  transform: translate3d(40px, 0, 0);
 }
 
-.timelineItem.is-visible {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translate3d(0, 0, 0);
+/* Scroll-driven animations using CSS ScrollTimeline / ViewTimeline */
+@keyframes cardFadeInLeft {
+  0% {
+    opacity: 0;
+    translate: -130px 0;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes cardFadeInRight {
+  0% {
+    opacity: 0;
+    translate: 130px 0;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes cardFadeInMobile {
+  0% {
+    opacity: 0;
+    translate: -50px 0;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .timelineItem--left .timelineCard {
+    animation: cardFadeInLeft cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 80%;
+  }
+
+  .timelineItem--right .timelineCard {
+    animation: cardFadeInRight cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 80%;
+  }
+
+  /* First element (top of timeline) always skips animations and is shown as is */
+  .timelineItem:first-child .timelineCard {
+    animation: none !important;
+    opacity: 1 !important;
+    translate: 0 0 !important;
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  .timelineCard {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 /* Timeline Node Dot */
@@ -285,21 +343,28 @@ main.timelineContainer,
     height: 36px;
   }
 
-  .timelineItem--left,
-  .timelineItem--right {
-    transform: translate3d(-20px, 0, 0);
-  }
+  @supports (animation-timeline: view()) {
+    .timelineItem--left .timelineCard,
+    .timelineItem--right .timelineCard {
+      animation-name: cardFadeInMobile;
+      animation-range: entry 15% cover 40%;
+    }
 
-  .timelineItem.is-visible {
-    transform: translate3d(0, 0, 0);
+    .timelineItem:first-child .timelineCard {
+      animation: none !important;
+    }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .timelineCard,
+  .timelineDot,
   .timelineItem {
     opacity: 1 !important;
     pointer-events: auto !important;
+    translate: none !important;
     transform: none !important;
     transition: none !important;
+    animation: none !important;
   }
 }

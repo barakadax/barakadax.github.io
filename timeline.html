@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" style="height: 100%">
+<html lang="en">
 
 <head>
    <meta charset="utf-8">
@@ -87,7 +87,7 @@
 
    <main id="mainTimeline" class="timelineContainer">
       <ol class="timelineList">
-         <li class="timelineItem timelineItem--left" data-aos="fade-right">
+         <li class="timelineItem timelineItem--left">
             <div class="timelineDot"></div>
             <a href="https://www.sap.com/" target="_blank" rel="noopener noreferrer" class="timelineCard">
                <img src="badges/sap.webp" class="timelineImage" alt="SAP">
@@ -127,7 +127,7 @@
             </a>
          </li>
 
-         <li class="timelineItem timelineItem--right" data-aos="fade-left">
+         <li class="timelineItem timelineItem--right">
             <div class="timelineDot"></div>
             <a href="https://learn.nvidia.com/certificates?id=k78pQSFfSUCS8ntj5jofow" target="_blank" rel="noopener noreferrer" class="timelineCard">
                <img src="badges/cuda.webp" class="timelineImage" alt="NVIDIA CUDA">
@@ -152,7 +152,7 @@
             </a>
          </li>
 
-         <li class="timelineItem timelineItem--left" data-aos="fade-right">
+         <li class="timelineItem timelineItem--left">
             <div class="timelineDot"></div>
             <a href="https://www.credly.com/badges/47c8643d-863c-40d9-a13b-78dc438ec8d4/public_url" target="_blank" rel="noopener noreferrer" class="timelineCard">
                <img src="badges/sapGenAi.webp" class="timelineImage" alt="SAP Generative AI">
@@ -177,7 +177,7 @@
             </a>
          </li>
 
-         <li class="timelineItem timelineItem--right" data-aos="fade-left">
+         <li class="timelineItem timelineItem--right">
             <div class="timelineDot"></div>
             <a href="https://www.ncr.com/" target="_blank" rel="noopener noreferrer" class="timelineCard">
                <img src="badges/ncr.webp" class="timelineImage" alt="NCR">
@@ -202,7 +202,7 @@
             </a>
          </li>
 
-         <li class="timelineItem timelineItem--left" data-aos="fade-right">
+         <li class="timelineItem timelineItem--left">
             <div class="timelineDot"></div>
             <a href="https://www.pet.ac.il/" target="_blank" rel="noopener noreferrer" class="timelineCard">
                <img src="badges/pet.webp" class="timelineImage" alt="PET">
@@ -231,62 +231,9 @@
       </ol>
    </main>
 
-   <footer style="margin-top: 5px;">&copy; 2026 Barak Taya &middot; Licensed under <a href="https://github.com/barakadax/barakadax.github.io/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a></footer>
+   <footer>&copy; 2026 Barak Taya &middot; Licensed under <a href="https://github.com/barakadax/barakadax.github.io/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a></footer>
    <script defer src="js/menu.js"></script>
    <script async src="js/doodle.js"></script>
-   <script>
-      (function() {
-         const items = document.querySelectorAll('.timelineItem');
-         if (!items.length) return;
-
-         let lastScrollY = window.pageYOffset || document.documentElement.scrollTop;
-         let ticking = false;
-
-         function updateTimeline() {
-            const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
-            const scrollingDown = currentScrollY >= lastScrollY;
-            const windowHeight = window.innerHeight || document.documentElement.clientHeight;
-
-            items.forEach((item) => {
-               const rect = item.getBoundingClientRect();
-
-               if (scrollingDown) {
-                  // Scrolling down (up to down): animate IN when entering from the bottom
-                  if (rect.top <= windowHeight * 0.85 && rect.bottom >= 0) {
-                     item.classList.add('is-visible');
-                  }
-               } else {
-                  // Scrolling up (down to up): animate OUT visibly as element moves down
-                  if (rect.top > windowHeight * 0.70) {
-                     item.classList.remove('is-visible');
-                  } else if (rect.top <= windowHeight * 0.85 && rect.bottom >= 0) {
-                     item.classList.add('is-visible');
-                  }
-               }
-            });
-
-            lastScrollY = currentScrollY <= 0 ? 0 : currentScrollY;
-            ticking = false;
-         }
-
-         window.addEventListener('scroll', () => {
-            if (!ticking) {
-               window.requestAnimationFrame(updateTimeline);
-               ticking = true;
-            }
-         }, { passive: true });
-
-         window.addEventListener('resize', () => {
-            if (!ticking) {
-               window.requestAnimationFrame(updateTimeline);
-               ticking = true;
-            }
-         }, { passive: true });
-
-         // Run on initial load
-         updateTimeline();
-      })();
-   </script>
 </body>
 
 </html>

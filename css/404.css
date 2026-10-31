@@ -1,0 +1,36 @@
+#not-found {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   flex: 1;
+   gap: 20px;
+   padding: 40px 20px;
+   text-align: center;
+}
+
+#not-found h2 {
+   font-size: 8rem;
+   line-height: 1;
+   color: var(--Orange-color);
+}
+
+#not-found p {
+   font-size: 1.5rem;
+   color: var(--gray-color);
+   max-width: 500px;
+}
+
+#not-found a {
+   font-size: 1.2rem;
+   padding: 12px 28px;
+   border: 2px solid var(--Orange-color);
+   border-radius: 25px;
+   color: var(--Orange-color);
+   transition: background 0.2s, color 0.2s;
+}
+
+#not-found a:hover {
+   background: var(--Orange-color);
+   color: #000;
+}
