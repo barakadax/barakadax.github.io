@@ -120,9 +120,10 @@ function getProjectsFromGitHub(options) {
             img.alt = element.name;
             img.loading = "lazy";
             img.decoding = "async";
-            img.src = "projImg/" + element.name + ".png";
+            img.src = "projImg/" + element.name + ".webp";
             img.onerror = function () {
-                img.src = "projImg/default" + (Math.floor(Math.random() * 3) + 1) + ".jpg";
+                img.onerror = null;
+                img.src = "projImg/default" + (Math.floor(Math.random() * 3) + 1) + ".webp";
             };
             wrap.appendChild(img);
             link.appendChild(wrap);

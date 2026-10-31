@@ -7,7 +7,7 @@ main.timelineContainer,
 .timelineContainer {
   width: 100%;
   max-width: 1140px;
-  margin: 30px auto 60px auto;
+  margin: 30px auto 0;
   padding: 0 clamp(16px, 4vw, 32px);
   position: relative;
   box-sizing: border-box;
@@ -237,7 +237,7 @@ main.timelineContainer,
 @media (max-width: 768px) {
   main.timelineContainer,
   .timelineContainer {
-    margin: 20px auto 40px auto;
+    margin: 20px auto 0;
   }
 
   .timelineList::before {
