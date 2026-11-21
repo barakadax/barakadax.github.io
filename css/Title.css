@@ -1,9 +1,9 @@
 #title {
-    width: 100%;
+    width: 100vw;
     color: var(--Black-color);
-    font-size: 40px;
+    font-size: 2.5rem;
     text-align: center;
-    padding: calc(5px + env(safe-area-inset-top)) 0 5px 0;
+    padding: calc(0.3125rem + env(safe-area-inset-top)) 0 0.3125rem 0;
     background-color: var(--Blue-color);
     display: flex;
     flex-direction: column;
@@ -19,8 +19,8 @@
 }
 
 .titleEffect {
-    width: 100%;
-    height: 120px;
-    margin: -2px 0 5px 0;
+    width: 100vw;
+    height: 7.5rem;
+    margin: -2px 0 0.3125rem 0;
     background-image: linear-gradient(var(--Blue-color), var(--Black-color) 95%);
 }

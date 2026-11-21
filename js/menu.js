@@ -212,7 +212,7 @@ if (menuController.shareButton) {
                 await navigator.clipboard.writeText(window.location.href);
                 const toast = document.createElement('div');
                 toast.textContent = 'Link copied to clipboard!';
-                toast.style.cssText = 'position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--Orange-color);color:#000;padding:12px 24px;border-radius:8px;font-size:16px;z-index:10000;opacity:0;transition:opacity 0.3s;';
+                toast.style.cssText = 'position:fixed;bottom:1.875rem;left:50%;transform:translateX(-50%);background:var(--Orange-color);color:#000;padding:0.75em 1.5em;border-radius:8px;font-size:1rem;z-index:10000;opacity:0;transition:opacity 0.3s;';
                 document.body.appendChild(toast);
                 requestAnimationFrame(() => toast.style.opacity = '1');
                 setTimeout(() => {

@@ -1,18 +1,19 @@
 #aboutMe {
     display: flex;
     align-items: center;
-    margin-top: 25px;
+    margin-top: 1.5625rem;
 }
 
 #myself {
-    width: 300px;
+    width: 100%;
+    max-width: 18.75rem;
     border-radius: 50%;
-    margin: 0 0 20px 0;
+    margin: 0 0 1.25rem 0;
 }
 
 #AvatarGithubLinkedinContainer {
     display: flex;
-    margin: 0 50px 0 0;
+    margin: 0 3.125rem 0 0;
     align-items: center;
     flex-direction: column;
 }
@@ -23,17 +24,17 @@
 
 #textAboutMe {
     text-align: left;
-    font-size: 26px;
+    font-size: 1.625rem;
 }
 
 #textAboutMe h2 {
-    font-size: 45px;
+    font-size: 2.8125rem;
 }
 
 .imgLink {
-    width: 60px;
+    width: 3.75rem;
     border-radius: 50%;
-    margin: 0 20px 0 20px;
+    margin: 0 1.25rem;
     -webkit-user-select: none;
     -moz-user-select: none;
     -ms-user-select: none;
@@ -47,8 +48,8 @@
 
 @media only screen and (max-width: 1024px) {
     #textAboutMe {
-        max-width: 600px;
-        font-size: 20px;
+        max-width: 37.5rem;
+        font-size: 1.25rem;
     }
 }
 
@@ -73,6 +74,6 @@
     }
 
     #AvatarGithubLinkedinContainer {
-        margin: 0 0 15px 0;
+        margin: 0 0 0.9375rem 0;
     }
 }

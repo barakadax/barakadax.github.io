@@ -27,27 +27,27 @@
   overflow: hidden;
 }
 .skeletonCard__image { width: 100%; aspect-ratio: 16 / 10; }
-.skeletonCard__body  { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 10px; }
-.skeletonCard__title { height: 16px; width: 65%; }
-.skeletonCard__desc  { height: 12px; width: 90%; }
+.skeletonCard__body  { padding: 0.625rem 0.75rem 0.75rem; display: flex; flex-direction: column; gap: 0.625rem; }
+.skeletonCard__title { height: 1rem; width: 65%; }
+.skeletonCard__desc  { height: 0.75rem; width: 90%; }
 .skeletonCard__desc--short { width: 60%; }
-.skeletonCard__tags  { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
-.skeletonCard__tag   { display: inline-block; height: 18px; width: 44px; border-radius: 4px; }
-.skeletonCard__pill  { display: inline-block; height: 20px; width: 56px; border-radius: 999px; }
+.skeletonCard__tags  { display: flex; flex-wrap: wrap; gap: 0.3125rem; margin-top: auto; }
+.skeletonCard__tag   { display: inline-block; height: 1.125rem; width: 2.75rem; border-radius: 4px; }
+.skeletonCard__pill  { display: inline-block; height: 1.25rem; width: 3.5rem; border-radius: 999px; }
 
 .skeletonCard--featured .skeletonCard__image { aspect-ratio: 16 / 9; }
-.skeletonCard--featured .skeletonCard__title { height: 20px; width: 55%; }
-.skeletonCard--featured .skeletonCard__body  { padding: 18px 20px 22px; gap: 14px; }
+.skeletonCard--featured .skeletonCard__title { height: 1.25rem; width: 55%; }
+.skeletonCard--featured .skeletonCard__body  { padding: 1.125rem 1.25rem 1.375rem; gap: 0.875rem; }
 
 /* Blog sidebar: article list skeleton */
-.skeletonArticleItem { padding: 15px; border-bottom: 1px solid #333; }
-.skeletonArticleItem__line { height: 14px; border-radius: 4px; }
+.skeletonArticleItem { padding: 0.9375rem; border-bottom: 1px solid #333; }
+.skeletonArticleItem__line { height: 0.875rem; border-radius: 4px; }
 
 /* Blog content area skeleton */
-.skeletonArticle { display: flex; flex-direction: column; gap: 18px; padding-top: 10px; }
-.skeletonArticle__h1   { height: 36px; width: 70%; }
-.skeletonArticle__meta { height: 14px; width: 45%; }
-.skeletonArticle__para { height: 13px; }
+.skeletonArticle { display: flex; flex-direction: column; gap: 1.125rem; padding-top: 0.625rem; }
+.skeletonArticle__h1   { height: 2.25rem; width: 70%; }
+.skeletonArticle__meta { height: 0.875rem; width: 45%; }
+.skeletonArticle__para { height: 0.8125rem; }
 .skeletonArticle__para--short { width: 78%; }
 
 /* Dissolve wrapper into parent grid so skeleton cards flow as direct grid children */

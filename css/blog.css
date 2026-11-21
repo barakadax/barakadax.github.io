@@ -5,7 +5,7 @@ hr {
 table {
     border-collapse: collapse;
     border: none;
-    margin: -10px auto 10px auto;
+    margin: -0.625rem auto 0.625rem auto;
     width: auto;
     max-width: 100%;
 }
@@ -14,7 +14,7 @@ th,
 td {
     border: 2px solid white;
     font-size: 1.2rem;
-    padding: 2px 8px;
+    padding: 0.15em 0.5em;
     font-weight: normal;
 }
 
@@ -51,7 +51,7 @@ td:last-child {
     flex: 1;
     width: 100%;
     position: relative;
-    max-width: 1440px;
+    max-width: 90rem;
     margin: 0 auto;
     justify-content: center;
 }
@@ -59,7 +59,7 @@ td:last-child {
 #blog-content {
     position: relative;
     width: 100%;
-    max-width: 900px;
+    max-width: 56.25rem;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -68,8 +68,8 @@ td:last-child {
 #blog-scroll-container {
     width: 100%;
     position: relative;
-    padding-top: 20px;
-    padding-bottom: 10px;
+    padding-top: 1.25rem;
+    padding-bottom: 0.625rem;
 }
 
 footer {
@@ -77,21 +77,22 @@ footer {
 }
 
 #blog-content-inner {
-    max-width: 900px;
+    width: 100%;
+    max-width: 56.25rem;
     margin: 0 auto;
-    padding: 0 25px;
+    padding: 0 1.5625rem;
 }
 
 #blog-content-inner h1,
 #blog-content-inner h2,
 #blog-content-inner h3 {
     text-shadow: none;
-    margin-bottom: 10px;
+    margin-bottom: 0.625rem;
 }
 
 #blog-content-inner h5 {
     text-shadow: none;
-    margin-bottom: 15px;
+    margin-bottom: 0.9375rem;
 }
 
 #blog-content-inner h2 {
@@ -100,19 +101,19 @@ footer {
 
 #blog-content-inner h3 {
     font-size: 1.5rem;
-    padding: 10px 0 10px 0;
+    padding: 0.625rem 0;
 }
 
 #blog-content-inner h4 {
     font-size: 1.2rem;
-    margin-top: -5px;
+    margin-top: -0.3125rem;
 }
 
 #blog-content-inner h1 {
     font-size: 2.5rem;
     border-bottom: 2px solid var(--Purple-color);
-    padding-bottom: 5px;
-    padding-top: 10px;
+    padding-bottom: 0.3125rem;
+    padding-top: 0.625rem;
 }
 
 /* Article Metadata Styling */
@@ -122,8 +123,8 @@ footer {
     align-items: flex-start;
     font-size: 0.9rem;
     color: #aaa;
-    margin-top: 10px;
-    margin-bottom: 15px;
+    margin-top: 0.625rem;
+    margin-bottom: 0.9375rem;
     font-style: italic;
 }
 
@@ -142,18 +143,18 @@ footer {
 }
 
 .article-level-row {
-    margin-top: 4px;
+    margin-top: 0.25rem;
 }
 
 .level-badge {
     display: inline-flex;
     align-items: center;
-    padding: 2px 8px;
+    padding: 0.2em 0.7em;
     border-radius: 4px;
     font-weight: 700;
     text-transform: uppercase;
     font-size: 0.72rem;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.04em;
     line-height: 1.2;
     font-style: normal;
 }
@@ -186,7 +187,7 @@ footer {
 /* Floating HUD Pill */
 #palette-hud-btn {
     position: fixed;
-    bottom: 24px;
+    bottom: 1.5rem;
     left: 50%;
     transform: translateX(-50%);
     background: #0d0d0e;
@@ -194,11 +195,11 @@ footer {
     box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6), 0 0 16px rgba(195, 0, 231, 0.25);
     border-radius: 9999px;
     color: white;
-    padding: 10px 22px;
+    padding: 0.65em 1.45em;
     cursor: pointer;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 0.65em;
     font-size: 0.95rem;
     font-family: inherit;
     font-weight: 500;
@@ -226,7 +227,7 @@ footer {
 .hud-kbd {
     background: rgba(255, 255, 255, 0.12);
     border: 1px solid rgba(255, 255, 255, 0.25);
-    padding: 2px 7px;
+    padding: 0.15em 0.6em;
     border-radius: 4px;
     font-size: 0.75rem;
     font-family: monospace;
@@ -241,14 +242,17 @@ body.palette-open {
 #command-palette-backdrop {
     position: fixed;
     inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
     background: rgba(0, 0, 0, 0.88);
     z-index: 1000;
     display: flex;
     justify-content: center;
     align-items: flex-start;
     padding-top: 12vh;
-    padding-left: 15px;
-    padding-right: 15px;
+    padding-left: 1rem;
+    padding-right: 1rem;
     opacity: 1;
     visibility: visible;
     transition: opacity 0.2s ease, visibility 0.2s ease;
@@ -263,7 +267,7 @@ body.palette-open {
 
 #command-palette {
     width: 100%;
-    max-width: 650px;
+    max-width: 40.625rem;
     max-height: 75vh;
     background: #0d0e15;
     border: 1px solid var(--Purple-color);
@@ -289,8 +293,8 @@ body.palette-open {
 .palette-search-box {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 14px 18px;
+    gap: 0.625rem;
+    padding: 0.875rem 1.125rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     background: rgba(255, 255, 255, 0.03);
 }
@@ -318,7 +322,7 @@ body.palette-open {
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: #bbb;
-    padding: 3px 8px;
+    padding: 0.25em 0.65em;
     border-radius: 4px;
     font-size: 0.75rem;
     font-family: monospace;
@@ -333,20 +337,20 @@ body.palette-open {
 
 #palette-results-list {
     list-style: none;
-    padding: 8px;
+    padding: 0.5rem;
     margin: 0;
     overflow-y: auto;
     max-height: 48vh;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 0.5rem;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
 }
 
 .palette-item {
     position: relative;
-    padding: 12px 14px;
+    padding: 0.75rem 0.875rem;
     border-radius: 8px;
     cursor: pointer;
     border: 1px solid transparent;
@@ -354,15 +358,15 @@ body.palette-open {
     transition: background 0.15s, border-color 0.15s;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 0.375rem;
 }
 
 .palette-item::after {
     content: '';
     position: absolute;
     bottom: -5px;
-    left: 8px;
-    right: 8px;
+    left: 0.5rem;
+    right: 0.5rem;
     height: 1px;
     background: rgba(255, 255, 255, 0.1);
     pointer-events: none;
@@ -394,7 +398,7 @@ body.palette-open {
 .palette-item-header {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 0.5rem;
     font-size: 0.78rem;
 }
 
@@ -413,7 +417,7 @@ body.palette-open {
     font-size: 0.88rem;
     line-height: 1.45;
     color: #aaa;
-    margin-top: 3px;
+    margin-top: 0.2em;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -421,14 +425,14 @@ body.palette-open {
 }
 
 .palette-empty {
-    padding: 30px;
+    padding: 1.875rem;
     text-align: center;
     color: var(--gray-color);
     font-size: 0.95rem;
 }
 
 .palette-footer {
-    padding: 9px 18px;
+    padding: 0.5625rem 1.125rem;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     background: rgba(0, 0, 0, 0.35);
     font-size: 0.75rem;
@@ -440,7 +444,7 @@ body.palette-open {
 .palette-footer kbd {
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.2);
-    padding: 1px 5px;
+    padding: 0.1em 0.45em;
     border-radius: 3px;
     font-family: monospace;
     color: #ddd;
@@ -461,18 +465,18 @@ body.palette-open {
 
 #blog-content-inner code {
     background-color: #333;
-    padding: 2px 5px;
+    padding: 0.125em 0.35em;
     border-radius: 4px;
     color: var(--Orange-color);
 }
 
 #blog-content-inner pre {
     background-color: #1e1e1e;
-    padding: 15px;
+    padding: 1rem;
     border-radius: 8px;
     overflow-x: auto;
-    margin: 20px 0;
-    font-size: 15px;
+    margin: 1.25rem 0;
+    font-size: 0.9375rem;
 }
 
 #blog-content-inner pre code {
@@ -483,7 +487,7 @@ body.palette-open {
 
 .code-block-wrapper {
     position: relative;
-    margin: 20px 0;
+    margin: 1.25rem 0;
 }
 
 .code-block-wrapper pre {
@@ -492,9 +496,9 @@ body.palette-open {
 
 .copy-code-btn {
     position: absolute;
-    top: 2px;
-    right: 8px;
-    padding: 6px;
+    top: 0.25rem;
+    right: 0.5rem;
+    padding: 0.4em;
     background: rgba(255, 255, 255, 0.05);
     color: #999;
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -503,17 +507,17 @@ body.palette-open {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 0.4em;
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     z-index: 10;
-    min-width: 32px;
-    min-height: 32px;
+    min-width: 2rem;
+    min-height: 2rem;
 }
 
 .copy-code-btn svg {
     display: block;
-    width: 16px;
-    height: 16px;
+    width: 1rem;
+    height: 1rem;
 }
 
 .copy-code-btn:hover {
@@ -531,16 +535,16 @@ body.palette-open {
 }
 
 .copied-text {
-    font-size: 11px;
+    font-size: 0.7rem;
     font-weight: 600;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
 }
 
 #blog-content-inner ul,
 #blog-content-inner ol {
     margin-bottom: 0.5em;
-    padding-left: 40px;
+    padding-left: 2.5rem;
 }
 
 #blog-content-inner li {
@@ -550,7 +554,7 @@ body.palette-open {
 }
 
 #blog-content-inner li p {
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.2em;
 }
 
 #blog-content-inner img {
@@ -558,14 +562,14 @@ body.palette-open {
     max-width: 100%;
     height: auto;
     border-radius: 8px;
-    margin: 20px auto;
+    margin: 1.25rem auto;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
 #blog-content-inner blockquote {
     border-left: 5px solid var(--Purple-color);
-    padding-left: 20px;
-    margin: 20px 0;
+    padding-left: 1.25rem;
+    margin: 1.25rem 0;
     font-style: italic;
     color: #aaa;
 }
@@ -576,13 +580,13 @@ body.palette-open {
 
 .main-carousel {
     width: 100%;
-    margin: -10px 0 0 0;
+    margin: -0.625rem 0 0 0;
 }
 
 .carousel-cell {
     width: 66%;
-    height: 300px;
-    margin-right: 15px;
+    height: 18.75rem;
+    margin-right: 0.9375rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -591,7 +595,7 @@ body.palette-open {
 .carousel-cell img {
     display: block;
     max-width: 100%;
-    max-height: 600px;
+    max-height: 37.5rem;
     height: auto;
     margin: 0;
     border-radius: 8px;
@@ -599,7 +603,7 @@ body.palette-open {
 }
 
 .flickity-page-dots {
-    bottom: -30px;
+    bottom: -1.875rem;
 }
 
 .flickity-page-dots .dot {
@@ -617,29 +621,29 @@ body.palette-open {
     }
 
     .carousel-cell {
-        height: 250px;
+        height: 15.625rem;
     }
 }
 
 @media (max-width: 912px) {
     #blog-scroll-container {
-        padding-right: 10px;
+        padding-right: 0.625rem;
     }
 
     .carousel-cell {
-        height: 200px;
+        height: 12.5rem;
     }
 }
 
 @media (max-width: 768px) {
     #blog-scroll-container {
-        padding-top: 10px;
-        padding-bottom: 10px;
+        padding-top: 0.625rem;
+        padding-bottom: 0.625rem;
         padding-right: unset;
     }
 
     footer {
-        margin: 2px 0 0 0;
+        margin: 0.125rem 0 0 0;
         margin-top: auto;
     }
 
@@ -648,7 +652,7 @@ body.palette-open {
     }
 
     #blog-content-inner {
-        padding: 0 15px;
+        padding: 0 0.9375rem;
     }
 
     #blog-content-inner h1 {
@@ -657,7 +661,7 @@ body.palette-open {
     }
 
     #blog-content-inner p {
-        margin-bottom: 0.8rem;
+        margin-bottom: 0.8em;
         line-height: 1.5;
     }
 
@@ -669,13 +673,13 @@ body.palette-open {
     }
 
     .katex-display {
-        font-size: clamp(0.85rem, 3.8vw, 1em);
+        font-size: clamp(0.85rem, 3.8vw, 1rem);
         margin: 0.85em 0;
         max-width: 100%;
         overflow-x: auto;
         overflow-y: hidden;
         -webkit-overflow-scrolling: touch;
-        padding-bottom: 6px;
+        padding-bottom: 0.375rem;
     }
 
     .katex-display::-webkit-scrollbar {
@@ -695,16 +699,16 @@ body.palette-open {
 
     #blog-content-inner ul,
     #blog-content-inner ol {
-        padding-left: 20px;
+        padding-left: 1.25rem;
     }
 
     #blog-content-inner code {
-        padding: 0 5px;
+        padding: 0 0.35em;
     }
 
     #palette-hud-btn {
-        bottom: 18px;
-        padding: 10px 18px;
+        bottom: 1.125rem;
+        padding: 0.65em 1.25em;
         font-size: 0.9rem;
     }
 
@@ -713,7 +717,7 @@ body.palette-open {
     }
 
     #command-palette-backdrop {
-        padding: 14px;
+        padding: 0.875rem;
         align-items: center;
     }
 
@@ -737,10 +741,10 @@ body.palette-open {
 
     .back-to-top-btn {
         display: block;
-        width: calc(100% - 30px);
-        max-width: 860px;
-        margin: 15px auto 10px auto;
-        padding: 14px 20px;
+        width: 92%;
+        max-width: 53.75rem;
+        margin: 0.9375rem auto 0.625rem auto;
+        padding: 0.85em 1.2em;
         background: linear-gradient(135deg, var(--Purple-color), var(--Blue-color));
         color: white;
         border: none;
@@ -758,6 +762,6 @@ body.palette-open {
     }
 
     .carousel-cell {
-        height: 150px;
+        height: 9.375rem;
     }
 }

@@ -1,5 +1,5 @@
 #carouselBackground {
-    width: 100%;
+    width: 100vw;
     display: flex;
     color: var(--Black-color);
     align-items: center;
@@ -10,18 +10,18 @@
 #carousel {
     width: 85%;
     display: grid;
-    font-size: 25px;
-    max-width: 1400px;
+    font-size: 1.5625rem;
+    max-width: 87.5rem;
     text-align: center;
-    padding: 10px 0 10px 0;
+    padding: 0.625rem 0;
     grid-template-rows: repeat(4, auto);
     grid-template-columns: repeat(3, 1fr);
 }
 
 #skillsAndPersonalityMiddleCell {
     grid-row: 1 / 4;
-    min-height: 220px;
-    padding: 5px 0 0 0;
+    min-height: 13.75rem;
+    padding: 0.3125rem 0 0 0;
 }
 
 #flipArrow {
@@ -51,16 +51,16 @@
 
 #counter {
     display: flex;
-    margin-top: 5px;
+    margin-top: 0.3125rem;
     grid-column: 1 / 4;
     align-items: center;
-    padding: 20px 0 20px 0;
+    padding: 1.25rem 0;
     justify-content: center;
 }
 
 .arrowSize {
-    width: 50px;
-    height: 50px;
+    width: 3.125rem;
+    height: 3.125rem;
 }
 
 .skillsAndPersonality {
@@ -69,16 +69,16 @@
 }
 
 .skillsAndPersonalityContent {
-    gap: 20px;
+    gap: 1.25rem;
     display: grid;
-    padding-top: 20px;
+    padding-top: 1.25rem;
     grid-template-columns: repeat(4, 1fr);
 }
 
 .smallIcons {
-    width: 50px;
-    height: 50px;
-    margin: 0 10px 0 0;
+    width: 3.125rem;
+    height: 3.125rem;
+    margin: 0 0.625rem 0 0;
 }
 
 .iconAndTextSameLine {
@@ -87,10 +87,10 @@
 }
 
 .index {
-    width: 20px;
-    height: 5px;
+    width: 1.25rem;
+    height: 0.3125rem;
     box-shadow: none;
-    margin: 0 10px 0 10px;
+    margin: 0 0.625rem;
     background-color: var(--gray-color);
     display: inline-block;
     position: relative;
@@ -98,7 +98,7 @@
 
 .meInIndex {
     background-color: white;
-    box-shadow: 1px 1px 1px white, 0 0 1em white, 0 0 0.2em white;
+    box-shadow: 1px 1px 1px white, 0 0 16px white, 0 0 4px white;
 }
 
 .meInIndex::after {
@@ -149,13 +149,13 @@
     }
 
     .arrowSize {
-        width: 40px;
-        height: 40px;
+        width: 2.5rem;
+        height: 2.5rem;
     }
 
     .smallIcons {
-        width: 40px;
-        height: 40px;
+        width: 2.5rem;
+        height: 2.5rem;
     }
 
     .iconAndTextSameLine {
@@ -189,16 +189,16 @@
 
 @media only screen and (max-width: 280px) {
     .arrowSize {
-        width: 30px;
-        height: 30px;
+        width: 1.875rem;
+        height: 1.875rem;
     }
 
     .smallIcons {
-        width: 30px;
-        height: 30px;
+        width: 1.875rem;
+        height: 1.875rem;
     }
 
     .skillsAndPersonality h2 {
-        font-size: 32px;
+        font-size: 2rem;
     }
 }
