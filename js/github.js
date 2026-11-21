@@ -43,6 +43,56 @@ const LANGUAGE_DISPLAY_LABELS = new Map([
 ]);
 
 const EXCLUDED_REPOS = new Set(["barakadax", "blog"]);
+const CUSTOM_PROJECT_IMAGES = new Set([
+    "AudioControl",
+    "barakadax.github.io",
+    "BasicSignUp",
+    "ContactsAndChatsRAG",
+    "DiceRoller",
+    "DioxusJsonQueryCreator",
+    "DirectoryInfectorVirusLayout",
+    "DocumentationsSystem",
+    "Game-of-life",
+    "GifCreator",
+    "IisLogCleaner",
+    "InteractiveCLIForDotnet",
+    "InterviewQuestions",
+    "JsonFlatter",
+    "keychron-optical-keyboard",
+    "LLMTrainingTutorial",
+    "LogHandler",
+    "MultiplyGame",
+    "NodeSanitizer",
+    "NotesWebsite",
+    "Nunit-debugging-extensions",
+    "OrleansMapReduce",
+    "ParquetFiles",
+    "PictureCreator",
+    "RGB-ColourGame",
+    "RLEpictures",
+    "ScrapeImages",
+    "SearchDevicesOverNetworksUnix",
+    "SerialCommunication",
+    "SilentMessaging",
+    "SilentMessagingClientAppDesgin",
+    "SimpleFakeSearchEngine",
+    "SnakeLikeX86",
+    "SpinTheWheel",
+    "SpinTheWheelVSCodeExtension",
+    "StoreManagement",
+    "StudentSystem",
+    "StudentSystemWebServer",
+    "TelnetBroadcastChat",
+    "TicTacToe",
+    "TOTP",
+    "TouchBar",
+    "TriangleDefiner",
+    "WakeOnLan",
+    "WifiExtractor",
+    "WikiLinkSolver",
+    "WordCount",
+    "Wordle",
+]);
 
 function getProjectsFromGitHub(options) {
     const opts = options || {};
@@ -120,11 +170,16 @@ function getProjectsFromGitHub(options) {
             img.alt = element.name;
             img.loading = "lazy";
             img.decoding = "async";
-            img.src = "projImg/" + element.name + ".webp";
-            img.onerror = function () {
-                img.onerror = null;
-                img.src = "projImg/default" + (Math.floor(Math.random() * 3) + 1) + ".webp";
-            };
+            const fallbackSrc = "projImg/default" + (Math.floor(Math.random() * 3) + 1) + ".webp";
+            if (CUSTOM_PROJECT_IMAGES.has(element.name)) {
+                img.src = "projImg/" + element.name + ".webp";
+                img.onerror = function () {
+                    img.onerror = null;
+                    img.src = fallbackSrc;
+                };
+            } else {
+                img.src = fallbackSrc;
+            }
             wrap.appendChild(img);
             link.appendChild(wrap);
         }

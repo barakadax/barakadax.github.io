@@ -55,12 +55,14 @@
   align-items: center;
   flex-direction: column;
   background-image: linear-gradient(to right,
-      rgba(5, 5, 5, 0.6) 0%,
-      rgba(5, 5, 5, 0.7) 5%,
-      rgba(5, 5, 5, 0.8) 18%,
-      rgba(5, 5, 5, 0.8) 82%,
-      rgba(5, 5, 5, 0.7) 95%,
-      rgba(5, 5, 5, 0.6) 100%);
+      rgba(5, 5, 5, 0.88) 0%,
+      rgba(5, 5, 5, 0.92) 5%,
+      rgba(5, 5, 5, 0.95) 18%,
+      rgba(5, 5, 5, 0.95) 82%,
+      rgba(5, 5, 5, 0.92) 95%,
+      rgba(5, 5, 5, 0.88) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   overflow: auto;
 }
 

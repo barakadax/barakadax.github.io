@@ -74,6 +74,11 @@ td:last-child {
 
 footer {
     margin-top: auto;
+    transition: padding-bottom 0.2s ease;
+}
+
+footer.hud-overlap {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
 }
 
 #blog-content-inner {
@@ -187,10 +192,12 @@ footer {
 /* Floating HUD Pill */
 #palette-hud-btn {
     position: fixed;
-    bottom: 1.5rem;
+    bottom: calc(1.25rem + env(safe-area-inset-bottom));
     left: 50%;
     transform: translateX(-50%);
-    background: #0d0d0e;
+    background: rgba(13, 13, 14, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.2);
     box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6), 0 0 16px rgba(195, 0, 231, 0.25);
     border-radius: 9999px;
@@ -707,7 +714,7 @@ body.palette-open {
     }
 
     #palette-hud-btn {
-        bottom: 1.125rem;
+        bottom: calc(1rem + env(safe-area-inset-bottom));
         padding: 0.65em 1.25em;
         font-size: 0.9rem;
     }
