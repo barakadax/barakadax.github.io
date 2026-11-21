@@ -223,13 +223,14 @@ function getProjectsFromGitHub(options) {
         writable: false,
         value: function (resolvedClass, body) {
             const tokens = resolvedClass.split(" ").filter(t => t && t !== "projectsRow");
-            if (tokens.length === 0) return;
+            const uniqueLabels = [...new Set(tokens.map(token => cardBuilder.displayLabel(token)))];
+            if (uniqueLabels.length === 0) return;
             const wrap = document.createElement("div");
             wrap.className = "projectCardLanguages";
-            tokens.forEach((token, i) => {
+            uniqueLabels.forEach((label, i) => {
                 const pill = document.createElement("span");
                 pill.className = "langPill " + (i === 0 ? "langPill--main" : "langPill--extra");
-                pill.textContent = cardBuilder.displayLabel(token);
+                pill.textContent = label;
                 wrap.appendChild(pill);
             });
             body.appendChild(wrap);

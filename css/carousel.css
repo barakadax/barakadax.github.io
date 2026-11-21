@@ -8,20 +8,21 @@
 }
 
 #carousel {
-    width: 85%;
+    width: 94%;
     display: grid;
-    font-size: 1.5625rem;
-    max-width: 87.5rem;
+    font-size: 1.5rem;
+    max-width: 57.5rem;
     text-align: center;
-    padding: 0.625rem 0;
+    padding: var(--space-2, 0.8125rem) 0;
     grid-template-rows: repeat(4, auto);
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: auto 1fr auto;
+    column-gap: var(--space-3, 1.3125rem);
 }
 
 #skillsAndPersonalityMiddleCell {
     grid-row: 1 / 4;
     min-height: 13.75rem;
-    padding: 0.3125rem 0 0 0;
+    padding: var(--space-1, 0.5rem) 0 0 0;
 }
 
 #flipArrow {
@@ -146,23 +147,29 @@
 @media only screen and (max-width: 768px) {
     #carousel {
         width: 100%;
+        padding-inline: var(--space-1, 0.5rem);
+        column-gap: var(--space-1, 0.5rem);
+        font-size: 1.125rem;
     }
 
     .arrowSize {
-        width: 2.5rem;
-        height: 2.5rem;
+        width: 2.125rem;
+        height: 2.125rem;
     }
 
     .smallIcons {
-        width: 2.5rem;
-        height: 2.5rem;
+        width: 2.125rem;
+        height: 2.125rem;
+        margin-right: var(--space-1, 0.5rem);
     }
 
     .iconAndTextSameLine {
-        justify-content: center;
+        justify-content: flex-start;
     }
 
     .skillsAndPersonalityContent {
+        gap: var(--space-2, 0.8125rem);
+        padding-top: var(--space-2, 0.8125rem);
         grid-template-columns: repeat(2, 1fr);
     }
 
@@ -181,7 +188,7 @@
     }
 }
 
-@media only screen and (max-width: 526px) {
+@media only screen and (max-width: 360px) {
     .skillsAndPersonalityContent {
         grid-template-columns: 1fr;
     }

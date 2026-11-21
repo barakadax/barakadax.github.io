@@ -18,6 +18,12 @@ html {
    --Purple-color: #c300e7;
    --Orange-color: #ff8c00;
    --Black-color: #050505;
+   --phi: 1.618;
+   --space-1: 0.5rem;
+   --space-2: 0.8125rem;
+   --space-3: 1.3125rem;
+   --space-4: 2.125rem;
+   --space-5: 3.4375rem;
 }
 
 * {

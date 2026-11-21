@@ -59,7 +59,7 @@ td:last-child {
 #blog-content {
     position: relative;
     width: 100%;
-    max-width: 56.25rem;
+    max-width: 48rem;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -68,7 +68,7 @@ td:last-child {
 #blog-scroll-container {
     width: 100%;
     position: relative;
-    padding-top: 1.25rem;
+    padding-top: var(--space-3, 1.3125rem);
     padding-bottom: 0.625rem;
 }
 
@@ -83,42 +83,45 @@ footer.hud-overlap {
 
 #blog-content-inner {
     width: 100%;
-    max-width: 56.25rem;
+    max-width: 48rem;
     margin: 0 auto;
-    padding: 0 1.5625rem;
+    padding: 0 var(--space-3, 1.3125rem);
 }
 
 #blog-content-inner h1,
 #blog-content-inner h2,
 #blog-content-inner h3 {
     text-shadow: none;
-    margin-bottom: 0.625rem;
+    line-height: 1.25;
+    margin-bottom: var(--space-2, 0.8125rem);
 }
 
 #blog-content-inner h5 {
     text-shadow: none;
-    margin-bottom: 0.9375rem;
+    margin-bottom: var(--space-2, 0.8125rem);
 }
 
 #blog-content-inner h2 {
-    font-size: 2rem;
+    font-size: 1.75rem;
+    margin-top: var(--space-4, 2.125rem);
 }
 
 #blog-content-inner h3 {
-    font-size: 1.5rem;
-    padding: 0.625rem 0;
+    font-size: 1.375rem;
+    margin-top: var(--space-3, 1.3125rem);
+    padding: 0;
 }
 
 #blog-content-inner h4 {
-    font-size: 1.2rem;
-    margin-top: -0.3125rem;
+    font-size: 1.15rem;
+    margin-top: var(--space-2, 0.8125rem);
 }
 
 #blog-content-inner h1 {
-    font-size: 2.5rem;
+    font-size: 2.618rem;
     border-bottom: 2px solid var(--Purple-color);
-    padding-bottom: 0.3125rem;
-    padding-top: 0.625rem;
+    padding-bottom: var(--space-1, 0.5rem);
+    padding-top: var(--space-1, 0.5rem);
 }
 
 /* Article Metadata Styling */
@@ -274,8 +277,8 @@ body.palette-open {
 
 #command-palette {
     width: 100%;
-    max-width: 40.625rem;
-    max-height: 75vh;
+    max-width: 42rem;
+    max-height: 61.8vh;
     background: #0d0e15;
     border: 1px solid var(--Purple-color);
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 35px rgba(195, 0, 231, 0.35);
@@ -459,8 +462,8 @@ body.palette-open {
 
 
 #blog-content-inner p {
-    font-size: 1.1rem;
-    line-height: 1.6;
+    font-size: 1.0625rem;
+    line-height: 1.618;
     margin-bottom: 1.2em;
     color: #eee;
 }
@@ -567,9 +570,12 @@ body.palette-open {
 #blog-content-inner img {
     display: block;
     max-width: 100%;
+    max-height: 61.8vh;
+    width: auto;
     height: auto;
+    object-fit: contain;
     border-radius: 8px;
-    margin: 1.25rem auto;
+    margin: var(--space-3, 1.3125rem) auto;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
@@ -659,17 +665,30 @@ body.palette-open {
     }
 
     #blog-content-inner {
-        padding: 0 0.9375rem;
+        padding: 0 var(--space-3, 1.3125rem);
     }
 
     #blog-content-inner h1 {
         padding-top: 0;
-        font-size: 1.8rem;
+        font-size: 1.618rem;
+    }
+
+    #blog-content-inner h2 {
+        font-size: 1.375rem;
+    }
+
+    #blog-content-inner h3 {
+        font-size: 1.15rem;
     }
 
     #blog-content-inner p {
-        margin-bottom: 0.8em;
-        line-height: 1.5;
+        font-size: 1rem;
+        margin-bottom: 0.85em;
+        line-height: 1.618;
+    }
+
+    #blog-content-inner img {
+        max-height: 50vh;
     }
 
     table {
@@ -724,13 +743,13 @@ body.palette-open {
     }
 
     #command-palette-backdrop {
-        padding: 0.875rem;
+        padding: 1rem;
         align-items: center;
     }
 
     #command-palette {
-        max-height: 92vh;
-        height: 90vh;
+        max-height: 80dvh;
+        height: 80dvh;
     }
 
     #palette-results-list {
