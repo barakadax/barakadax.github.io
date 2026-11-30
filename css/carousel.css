@@ -85,6 +85,7 @@
 .iconAndTextSameLine {
     display: flex;
     align-items: center;
+    justify-content: center;
 }
 
 .index {
@@ -164,7 +165,7 @@
     }
 
     .iconAndTextSameLine {
-        justify-content: flex-start;
+        justify-content: center;
     }
 
     .skillsAndPersonalityContent {

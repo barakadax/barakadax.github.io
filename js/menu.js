@@ -201,13 +201,7 @@ if (menuController.shareButton) {
             url: window.location.href
         };
 
-        if (navigator.share) {
-            try {
-                await navigator.share(shareData);
-            } catch (err) {
-                console.error('Share failed:', err);
-            }
-        } else {
+        const copyFallback = async () => {
             try {
                 await navigator.clipboard.writeText(window.location.href);
                 const toast = document.createElement('div');
@@ -222,6 +216,18 @@ if (menuController.shareButton) {
             } catch (err) {
                 console.error('Failed to copy:', err);
             }
+        };
+
+        if (navigator.share) {
+            try {
+                await navigator.share(shareData);
+            } catch (err) {
+                if (err && err.name !== 'AbortError') {
+                    await copyFallback();
+                }
+            }
+        } else {
+            await copyFallback();
         }
     });
 }

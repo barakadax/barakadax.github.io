@@ -25,7 +25,6 @@ UI.paletteList = document.getElementById('palette-results-list');
 UI.paletteCloseBtn = document.getElementById('palette-close-btn');
 UI.paletteHudBtn = document.getElementById('palette-hud-btn');
 UI.backToTopBtn = document.getElementById('back-to-top-btn');
-UI.footer = document.querySelector('footer');
 
 const blogController = Object.create(null);
 
@@ -589,29 +588,6 @@ Object.defineProperty(blogController, 'initEvents', {
         const kbdEl = document.querySelector('.hud-kbd');
         if (kbdEl && isMac) {
             kbdEl.textContent = '⌘K';
-        }
-
-        // Expand footer bottom padding only while #palette-hud-btn overlaps it
-        if (UI.footer && UI.paletteHudBtn) {
-            let hudOverlapRafId = null;
-            const syncFooterHudOverlap = () => {
-                hudOverlapRafId = null;
-                const footerRect = UI.footer.getBoundingClientRect();
-                const hudRect = UI.paletteHudBtn.getBoundingClientRect();
-                const isOverlapping = footerRect.top < hudRect.bottom;
-                UI.footer.classList.toggle('hud-overlap', isOverlapping);
-            };
-            const scheduleFooterHudSync = () => {
-                if (hudOverlapRafId !== null) return;
-                hudOverlapRafId = requestAnimationFrame(syncFooterHudOverlap);
-            };
-
-            window.addEventListener('scroll', scheduleFooterHudSync, { passive: true });
-            window.addEventListener('resize', scheduleFooterHudSync, { passive: true });
-            if (typeof ResizeObserver !== 'undefined' && UI.contentInner) {
-                new ResizeObserver(scheduleFooterHudSync).observe(UI.contentInner);
-            }
-            syncFooterHudOverlap();
         }
     }
 });
