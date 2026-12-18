@@ -87,58 +87,106 @@
 
    <main id="mainTimeline" class="timelineContainer">
       <ol class="timelineList">
+         <!-- 1. SAP Software Engineer -->
          <li class="timelineItem timelineItem--left">
             <div class="timelineDot"></div>
-            <a href="https://www.sap.com/" target="_blank" rel="noopener noreferrer" class="timelineCard">
-               <img src="badges/sap.webp" class="timelineImage" alt="SAP">
+            <div class="timelineCard">
+               <a href="https://www.sap.com/" target="_blank" rel="noopener noreferrer" class="timelineMediaLink" title="Visit SAP" aria-label="Visit SAP website">
+                  <img src="badges/sap.webp" class="timelineImage" alt="SAP">
+               </a>
                <div class="timelineDate">2022 — Present</div>
                <div class="timelineTitle">SAP &middot; Software Engineer</div>
                <div class="timelineSubtitle">BDC-FOS, CX, Gigya &middot; Tel Aviv, Israel</div>
-               <div class="timelineText">
-                  Software Engineer specializing in high-throughput backend infrastructure, microservices, and distributed systems.
-                  <ul class="timelineListDetails">
-                     <li><strong>Cross-Region Enterprise Architecture &amp; Tenant Lifecycle:</strong> Designed and implemented cross-region asynchronous APIs using Spring Boot, Kafka, Temporal, and PostgreSQL to validate data-sharing eligibility across hybrid enterprise landscapes. Prevented execution of actions prone to failure, reducing action failure rates from <strong>90% to 5%</strong>.</li>
-                     <li><strong>Resilience &amp; Error Remediation:</strong> Extended cross-microservice differentiation between permanent and temporary errors, delivering actionable error messages (intervene, wait, report) and reducing customer-reported bugs by <strong>50%</strong>.</li>
-                     <li><strong>High-Performance Microservices:</strong> Extensible FastAPI test collector routing data into HanaDB as an automated quality gate in the ring deployment flow. Built high-throughput microservices using Spring Boot, Kafka, and gRPC for dynamic topic orchestration.</li>
-                     <li><strong>Identity &amp; Zero-Trust Access:</strong> Built a FastAPI authentication microservice with SAP IAS/OIDC for dynamic scope-based RBAC, alongside NestJS Istio external authorizers for validating tenant mTLS certificates. Extended CDP gateway with MS Orleans for license allowlists.</li>
-                     <li><strong>Security &amp; Penetration Testing:</strong> Architected custom penetration testing suites against CIAM infrastructure using <strong>Rust Tokio</strong> to demonstrate account theft vulnerabilities, directly driving privilege hardening and comprehensive audit logging.</li>
-                     <li><strong>Generative AI &amp; Platform Tooling:</strong> Designed a LangChain-powered RAG service and FastAPI orchestrator integrating Slack, SMTP, Jenkins, GitHub, Artifactory, Jira, ArgoCD, and Kubernetes to automate ring deployment reports and bug triage.</li>
-                     <li><strong>Log Analytics &amp; Load Testing:</strong> Engineered a Blazor data analytics tool recursively extracting and flattening large-scale ElasticSearch JSON logs for rapid root-cause analysis; built Locust suites to load-test core microservices.</li>
-                     <li><strong>Engineering Leadership &amp; Culture:</strong> Directed a cross-functional Agile Kanban team of 5 engineers building internal developer tools (reaching 200 active users), and spearheaded a weekly technical lecture series for 10 engineers to accelerate technology adoption.</li>
-                  </ul>
+
+               <div class="timelineMetrics" aria-label="Key impact metrics">
+                  <span class="timelineMetric"><strong>90% &rarr; 5%</strong> Failure Rate</span>
+                  <span class="timelineMetric"><strong>-50%</strong> Customer Bugs</span>
+                  <span class="timelineMetric"><strong>5-Eng</strong> Team Lead</span>
                </div>
+
+               <div class="timelineText">
+                  Backend &amp; distributed systems engineer building high-throughput microservices, zero-trust infrastructure, and AI-driven platform tooling.
+                  <ul class="timelineListDetails">
+                     <li><strong>Cross-Region Architecture &amp; Resilience:</strong> Designed async Spring Boot, Kafka, Temporal &amp; PostgreSQL APIs for hybrid data-sharing validation and fault-tolerant upgrades — cutting failure rates from <strong>90% to 5%</strong> and customer-reported bugs by <strong>50%</strong>.</li>
+                     <li><strong>High-Throughput Microservices &amp; Zero-Trust:</strong> Built a FastAPI/HanaDB ring deployment quality gate, Spring Boot/Kafka/gRPC topic orchestration, IAS/OIDC RBAC, NestJS Istio mTLS authorizers, and MS Orleans CDP allowlists &amp; health checks.</li>
+                     <li><strong>BDC AI Weekly Report &amp; Auto-Jira Triage:</strong> Built an internal AI-driven CW report aggregating cross-product onboarding/offboarding runs with statistics (succeeded, failed, stuck, activated with errors) and deep links; AI analyzes anomalies and automatically opens Jira tickets to owning SAP teams.</li>
+                     <li><strong>Offensive Security &amp; GenAI Platform Tooling:</strong> Architected a <strong>Rust Tokio</strong> CIAM pentest suite that drove privilege hardening and audit logging, alongside a LangChain RAG + FastAPI orchestrator integrating Slack, GitHub, Jenkins, Artifactory, ArgoCD, K8s, and Jira.</li>
+                  </ul>
+
+                  <details class="timelineDetails">
+                     <summary class="timelineDetailsSummary">More engineering &amp; leadership highlights</summary>
+                     <ul class="timelineListDetails">
+                        <li><strong>Observability &amp; Load Testing:</strong> Built Dynatrace &amp; OpenSearch dashboards/alerts, NodeJS/Jest E2E suites shipping metrics via OpenTelemetry, a Blazor ElasticSearch JSON log flattener, and Locust load-testing suites.</li>
+                        <li><strong>Engineering Leadership &amp; Culture:</strong> Led a 5-engineer Agile Kanban volunteer team building core internal tools, and run a weekly technical lecture series for 10 engineers.</li>
+                     </ul>
+                  </details>
+               </div>
+
                <div class="timelineTags">
                   <span class="timelineTag">Spring Boot</span>
                   <span class="timelineTag">Kafka</span>
                   <span class="timelineTag">Temporal</span>
+                  <span class="timelineTag">FastAPI</span>
+                  <span class="timelineTag">Rust Tokio</span>
+                  <span class="timelineTag">LangChain RAG</span>
+                  <span class="timelineTag">Kubernetes</span>
                   <span class="timelineTag">PostgreSQL</span>
                   <span class="timelineTag">HanaDB</span>
-                  <span class="timelineTag">Rust Tokio</span>
-                  <span class="timelineTag">FastAPI</span>
-                  <span class="timelineTag">NestJS</span>
                   <span class="timelineTag">Istio mTLS</span>
-                  <span class="timelineTag">Kubernetes</span>
+                  <span class="timelineTag">OpenTelemetry</span>
                   <span class="timelineTag">MS Orleans</span>
-                  <span class="timelineTag">LangChain RAG</span>
-                  <span class="timelineTag">gRPC</span>
-                  <span class="timelineTag">ElasticSearch</span>
-                  <span class="timelineTag">Locust</span>
                </div>
-            </a>
+            </div>
          </li>
 
+         <!-- 2. SAP AI Practitioner & AI Advanced Practitioner (Dual Credly Badges) -->
          <li class="timelineItem timelineItem--right">
             <div class="timelineDot"></div>
-            <a href="https://learn.nvidia.com/certificates?id=k78pQSFfSUCS8ntj5jofow" target="_blank" rel="noopener noreferrer" class="timelineCard">
-               <img src="badges/cuda.webp" class="timelineImage" alt="NVIDIA CUDA">
+            <div class="timelineCard">
+               <div class="timelineBadgePair">
+                  <a href="https://www.credly.com/badges/fc5d97c9-fe59-43a8-bc95-330ed97532dd" target="_blank" rel="noopener noreferrer" class="timelineMediaLink timelineMediaLink--pair" title="Verify AI Practitioner on Credly">
+                     <img src="badges/sapAiPractitioner.webp" class="timelineImage timelineImage--pair" alt="SAP Technology Skills - AI Practitioner">
+                     <span class="timelineBadgeCaption">AI Practitioner &#8599;</span>
+                  </a>
+                  <a href="https://www.credly.com/badges/7c29ae3e-3552-4a36-b8d8-2d21a1d7fdfa" target="_blank" rel="noopener noreferrer" class="timelineMediaLink timelineMediaLink--pair" title="Verify AI Advanced Practitioner on Credly">
+                     <img src="badges/sapAiAdvancedPractitioner.webp" class="timelineImage timelineImage--pair" alt="SAP Technology Skills - AI Advanced Practitioner">
+                     <span class="timelineBadgeCaption">AI Advanced &#8599;</span>
+                  </a>
+               </div>
+               <div class="timelineDate">2026</div>
+               <div class="timelineTitle">SAP &middot; AI Practitioner &amp; Advanced Practitioner</div>
+               <div class="timelineSubtitle">Technology Skills &middot; Dual Credly Certifications</div>
+               <div class="timelineText">
+                  Recognized across both foundational and advanced SAP AI tiers for delivering measurable enterprise AI impact.
+                  <ul class="timelineListDetails">
+                     <li><strong>AI Advanced Practitioner:</strong> Independently designed, applied, and evaluated production AI solutions solving complex engineering workflows.</li>
+                     <li><strong>AI Practitioner:</strong> Validated mastery of core AI concepts, structured prompting, and responsible enterprise context orchestration.</li>
+                  </ul>
+               </div>
+               <div class="timelineTags">
+                  <span class="timelineTag">Enterprise AI</span>
+                  <span class="timelineTag">AI Architecture</span>
+                  <span class="timelineTag">Prompt Engineering</span>
+                  <span class="timelineTag">SAP AI</span>
+               </div>
+            </div>
+         </li>
+
+         <!-- 3. NVIDIA CUDA Specialist -->
+         <li class="timelineItem timelineItem--left">
+            <div class="timelineDot"></div>
+            <div class="timelineCard">
+               <a href="https://learn.nvidia.com/certificates?id=k78pQSFfSUCS8ntj5jofow" target="_blank" rel="noopener noreferrer" class="timelineMediaLink" title="Verify NVIDIA CUDA Certificate" aria-label="Verify NVIDIA CUDA Certificate">
+                  <img src="badges/cuda.webp" class="timelineImage timelineImage--badge" alt="NVIDIA CUDA">
+               </a>
                <div class="timelineDate">2025</div>
                <div class="timelineTitle">NVIDIA &middot; CUDA Specialist</div>
                <div class="timelineSubtitle">Accelerated Computing in CUDA C/C++ &middot; Certificate</div>
                <div class="timelineText">
-                  High-performance accelerated computing and parallel systems engineering on modern NVIDIA GPU architectures.
+                  GPU-accelerated parallel systems programming on modern NVIDIA architectures.
                   <ul class="timelineListDetails">
-                     <li><strong>Hardware &amp; Execution Optimization:</strong> Mastered GPU microarchitecture, warp execution, thread block scheduling, and high-performance kernel design &ndash; graduating with a <strong>final score of 100</strong>.</li>
-                     <li><strong>Memory Hierarchy &amp; Throughput:</strong> Optimized unified memory management, memory coalescing, grid-stride loops, and asynchronous data transfer streaming to maximize compute throughput.</li>
+                     <li><strong>Kernel &amp; Warp Optimization:</strong> Mastered GPU microarchitecture, thread block scheduling, and parallel kernels — graduating with a <strong>100/100 final score</strong>.</li>
+                     <li><strong>Memory Throughput:</strong> Optimized unified memory, coalescing, grid-stride loops, and asynchronous data streams.</li>
                   </ul>
                </div>
                <div class="timelineTags">
@@ -146,24 +194,26 @@
                   <span class="timelineTag">GPU Architecture</span>
                   <span class="timelineTag">Parallel Algorithms</span>
                   <span class="timelineTag">Unified Memory</span>
-                  <span class="timelineTag">Kernel Optimization</span>
-                  <span class="timelineTag">Performance Profiling</span>
+                  <span class="timelineTag">Profiling</span>
                </div>
-            </a>
+            </div>
          </li>
 
-         <li class="timelineItem timelineItem--left">
+         <!-- 4. SAP Generative AI Developer -->
+         <li class="timelineItem timelineItem--right">
             <div class="timelineDot"></div>
-            <a href="https://www.credly.com/badges/47c8643d-863c-40d9-a13b-78dc438ec8d4/public_url" target="_blank" rel="noopener noreferrer" class="timelineCard">
-               <img src="badges/sapGenAi.webp" class="timelineImage" alt="SAP Generative AI">
+            <div class="timelineCard">
+               <a href="https://www.credly.com/badges/47c8643d-863c-40d9-a13b-78dc438ec8d4/public_url" target="_blank" rel="noopener noreferrer" class="timelineMediaLink" title="Verify SAP Generative AI Badge on Credly" aria-label="Verify SAP Generative AI Badge on Credly">
+                  <img src="badges/sapGenAi.webp" class="timelineImage timelineImage--badge" alt="SAP Generative AI">
+               </a>
                <div class="timelineDate">2025</div>
                <div class="timelineTitle">SAP &middot; Generative AI Developer</div>
-               <div class="timelineSubtitle">Enterprise LLM Systems &amp; Prompt Orchestration &middot; Certification</div>
+               <div class="timelineSubtitle">Enterprise LLM Systems &amp; Orchestration &middot; Certification</div>
                <div class="timelineText">
-                  Certified specialization in production-grade LLM architectures, intelligent agent tooling, and enterprise AI platforms.
+                  Production LLM architecture, vector retrieval pipelines, and autonomous agent tooling on SAP AI Core.
                   <ul class="timelineListDetails">
-                     <li><strong>Enterprise AI Systems:</strong> Designed enterprise prompt orchestration workflows, vector retrieval pipelines (RAG), and integration with SAP AI Core infrastructure.</li>
-                     <li><strong>Autonomous Agent Tooling:</strong> Built automated tool calling, guardrails, and validation pipelines for contextual reasoning across complex enterprise business data.</li>
+                     <li><strong>Enterprise RAG Pipelines:</strong> Built vector retrieval and prompt orchestration workflows integrated with SAP AI Core.</li>
+                     <li><strong>Agent Tooling &amp; Guardrails:</strong> Implemented structured tool-calling and validation pipelines over enterprise data.</li>
                   </ul>
                </div>
                <div class="timelineTags">
@@ -172,61 +222,88 @@
                   <span class="timelineTag">LangChain</span>
                   <span class="timelineTag">Vector RAG</span>
                   <span class="timelineTag">SAP AI Core</span>
-                  <span class="timelineTag">Prompt Engineering</span>
                </div>
-            </a>
+            </div>
          </li>
 
+         <!-- 5. SAP CX Capture The Flag Winner 2022 -->
+         <li class="timelineItem timelineItem--left">
+            <div class="timelineDot"></div>
+            <div class="timelineCard">
+               <div class="timelinePhotoWrap">
+                  <img src="badges/sapCtf2022.webp" class="timelinePhoto" alt="SAP CX Capture The Flag Winner Trophy - Cyber Security Month 2022" loading="lazy">
+               </div>
+               <div class="timelineDate">2022</div>
+               <div class="timelineTitle">SAP CX &middot; Capture The Flag Winner</div>
+               <div class="timelineSubtitle">Cyber Security Month 2022 &middot; 6th Place Company-Wide</div>
+               <div class="timelineText">
+                  Placed <strong>6th out of all SAP participants</strong> in the company-wide Cyber Security Month Capture The Flag competition.
+                  <ul class="timelineListDetails">
+                     <li><strong>Offensive Security &amp; Exploitation:</strong> Solved multi-stage security challenges spanning web exploitation, privilege escalation, and defensive hardening.</li>
+                  </ul>
+               </div>
+               <div class="timelineTags">
+                  <span class="timelineTag">Cybersecurity</span>
+                  <span class="timelineTag">CTF Winner</span>
+                  <span class="timelineTag">Offensive Security</span>
+                  <span class="timelineTag">SAP CX</span>
+               </div>
+            </div>
+         </li>
+
+         <!-- 6. NCR (Jumbo) -->
          <li class="timelineItem timelineItem--right">
             <div class="timelineDot"></div>
-            <a href="https://www.ncr.com/" target="_blank" rel="noopener noreferrer" class="timelineCard">
-               <img src="badges/ncr.webp" class="timelineImage" alt="NCR">
+            <div class="timelineCard">
+               <a href="https://www.ncr.com/" target="_blank" rel="noopener noreferrer" class="timelineMediaLink" title="Visit NCR" aria-label="Visit NCR website">
+                  <img src="badges/ncr.webp" class="timelineImage timelineImage--badge" alt="NCR">
+               </a>
                <div class="timelineDate">2021 — 2022</div>
                <div class="timelineTitle">NCR (Jumbo) &middot; Specialist Engineer</div>
                <div class="timelineSubtitle">POS Architecture &amp; Hardware Integration &middot; Raanana, Israel</div>
                <div class="timelineText">
-                  Mission-critical point-of-sale systems, retail transaction engines, and secure enterprise peripheral hardware integration.
+                  Mission-critical point-of-sale engines and regulated retail hardware integrations.
                   <ul class="timelineListDetails">
-                     <li><strong>POS Architecture &amp; Extensibility:</strong> Engineered dynamic XML data injection for receipt printers using the decorator pattern, and architected modular support for coupons, deals, and stamp-based billing via reflection patterns.</li>
-                     <li><strong>Hardware Integration &amp; Compliance:</strong> Maintained and troubleshot critical hardware integrations with secure PIN pads and Fiscal Data Modules (FDM) to ensure high system availability, financial data integrity, and regulatory compliance.</li>
+                     <li><strong>Extensible POS Architecture:</strong> Built dynamic XML receipt injection (Decorator pattern) and modular coupons, deals &amp; stamp billing (Reflection).</li>
+                     <li><strong>Hardware &amp; Financial Compliance:</strong> Maintained high-availability integrations with secure PIN pads and Fiscal Data Modules (FDM).</li>
                   </ul>
                </div>
                <div class="timelineTags">
                   <span class="timelineTag">C#</span>
                   <span class="timelineTag">.NET Core</span>
                   <span class="timelineTag">XML Pipeline</span>
-                  <span class="timelineTag">Decorator Pattern</span>
+                  <span class="timelineTag">Design Patterns</span>
                   <span class="timelineTag">Fiscal Modules</span>
-                  <span class="timelineTag">Hardware Security</span>
                </div>
-            </a>
+            </div>
          </li>
 
+         <!-- 7. Technion (PET) -->
          <li class="timelineItem timelineItem--left">
             <div class="timelineDot"></div>
-            <a href="https://www.pet.ac.il/" target="_blank" rel="noopener noreferrer" class="timelineCard">
-               <img src="badges/pet.webp" class="timelineImage" alt="PET">
+            <div class="timelineCard">
+               <a href="https://www.pet.ac.il/" target="_blank" rel="noopener noreferrer" class="timelineMediaLink" title="Visit Technion PET" aria-label="Visit Technion PET website">
+                  <img src="badges/pet.webp" class="timelineImage timelineImage--badge" alt="Technion PET">
+               </a>
                <div class="timelineDate">2018 — 2020</div>
                <div class="timelineTitle">Technion (PET) &middot; Software Engineering</div>
-               <div class="timelineSubtitle">Practical Software Engineer &middot; Graduated with Honors (GPA 87)</div>
+               <div class="timelineSubtitle">Practical Software Engineer &middot; Honors Graduate (GPA 87)</div>
                <div class="timelineText">
-                  Rigorous academic training in computer science fundamentals, software engineering, systems programming, and database architecture.
+                  Systems programming, software engineering, and computer science foundations.
                   <ul class="timelineListDetails">
-                     <li><strong>Academic Honors:</strong> Graduated with honors with an overall GPA of 87 across advanced algorithmic and engineering coursework.</li>
-                     <li><strong>Core Foundations:</strong> Low-level systems programming in ANSI C and C++, object-oriented design in Java and C#, relational database design, data structures, algorithms, operating systems, and computer networking.</li>
+                     <li><strong>Academic Honors:</strong> Graduated with honors (<strong>GPA 87</strong>) across algorithms, data structures, and systems coursework.</li>
+                     <li><strong>Core Engineering:</strong> Low-level ANSI C/C++, OOP in Java &amp; C#, relational databases, operating systems, and networking.</li>
                   </ul>
                </div>
                <div class="timelineTags">
+                  <span class="timelineTag">ANSI C / C++</span>
+                  <span class="timelineTag">Java &amp; C#</span>
                   <span class="timelineTag">Algorithms</span>
                   <span class="timelineTag">Data Structures</span>
-                  <span class="timelineTag">ANSI C</span>
-                  <span class="timelineTag">C++</span>
-                  <span class="timelineTag">Java</span>
-                  <span class="timelineTag">OOP</span>
-                  <span class="timelineTag">Database Design</span>
                   <span class="timelineTag">Operating Systems</span>
+                  <span class="timelineTag">Database Design</span>
                </div>
-            </a>
+            </div>
          </li>
       </ol>
    </main>
